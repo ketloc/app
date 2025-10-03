@@ -9,7 +9,7 @@
             <select name="customer_id" id="customer_id" class="form-control" required>
                 <option value="">-- Chọn khách hàng --</option>
                 @foreach($customers as $customer)
-                    <option value="{{ $customer->id }}">{{ $customer->name }}</option>
+                    <option value="{{ $customer->id }}" {{ (isset($selectedCustomerId) && $customer->id == $selectedCustomerId) ? 'selected' : '' }}>{{ $customer->name }}</option>
                 @endforeach
             </select>
         </div>

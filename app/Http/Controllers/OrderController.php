@@ -171,13 +171,14 @@ class OrderController extends Controller
         return view('orders.show', compact('order'));
     }
 
-    public function create()
+    public function create(Request $request)
     {
         $customers = Customer::all();
         $users = User::all();
         $products = Product::with('variants')->get();
         $statusOptions = \App\Models\Order::statusOptions();
-        return view('orders.create', compact('customers', 'users', 'products', 'statusOptions'));
+        $selectedCustomerId = $request->get('customer_id');
+        return view('orders.create', compact('customers', 'users', 'products', 'statusOptions', 'selectedCustomerId'));
     }
 
     public function store(Request $request)

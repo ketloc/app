@@ -130,6 +130,7 @@
                         @endif
                     </td>
                     <td class="text-nowrap"> 
+                        <a href="{{ route('orders.create', ['customer_id' => $customer->id]) }}" class="btn btn-sm btn-primary">Lên đơn</a>
                         <a href="{{ route('customers.edit', $customer) }}" class="btn btn-sm btn-warning">Sửa</a>
                         <a href="{{ route('customers.addresses.index', $customer->id) }}" class="btn btn-sm btn-info">Địa chỉ</a>
                         <form action="{{ route('customers.destroy', $customer) }}" method="POST" class="d-inline" onsubmit="return confirm('Xác nhận xóa khách hàng này?')">
