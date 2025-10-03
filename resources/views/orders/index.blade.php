@@ -110,8 +110,7 @@
                     <th>Nhân viên</th>
                     <th>Tổng tiền</th>
                     <th>Trạng thái</th>
-                    <th>Trạng thái thanh toán</th>
-                    <th>Đã thanh toán</th>
+                    <th>Trạng thái thanh toán</th> 
                     <th>Ngày tạo</th>
                     <th>Thao tác</th>
                     <th>QR Code</th>
@@ -140,32 +139,26 @@
                         @else
                             <span class="badge bg-danger">Chưa thanh toán</span>
                         @endif
-                    </td>
-                    <td>{{ $order->created_at }}</td>
+                    </td>  
+                     <td>{{ $order->created_at }}</td>
                     <td>
-                        @php
-                            $paid = $order->transactions->where('type', 'payment')->sum('amount') - $order->transactions->where('type', 'refund')->sum('amount');
-                        @endphp
-                        @if(!$order->isPaid())
-                            <span class="text-primary fw-bold">{{ number_format($paid, 0, ',', '.') }} đ</span>
-                            <a href="{{ route('transactions.create', ['order_id' => $order->id]) }}" class="btn btn-success btn-sm ms-2">Thanh toán</a>
-                        @else
-                            <span class="text-success">Đã thanh toán đủ</span>
+                        @if($order->status !== \App\Models\Order::STATUS_COMPLETED && !$order->isPaid())
+                            <a href="{{ route('transactions.create', ['order_id' => $order->id]) }}" class="btn btn-success btn-sm">Thanh toán</a>
                         @endif
-                    </td>
-                    <td>
                         <a href="{{ route('orders.show', $order) }}" class="btn btn-sm btn-info">xem</a>
                         @if(!$order->isPaid() && $order->status !== \App\Models\Order::STATUS_COMPLETED)
                             <a href="{{ route('orders.edit', $order->id) }}" class="btn btn-info btn-sm">Sửa</a>
                         @endif
+                        <form action="{{ route('orders.duplicate', $order->id) }}" method="POST" class="d-inline">
+                            @csrf
+                            <button type="submit" class="btn btn-secondary btn-sm" title="Nhân bản đơn hàng">Nhân bản</button>
+                        </form>
                         <form action="{{ route('orders.destroy', $order->id) }}" method="POST" class="d-inline">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Xóa đơn hàng này?')">Xóa</button>
                         </form>
-                        @if($order->status !== \App\Models\Order::STATUS_COMPLETED && !$order->isPaid())
-                            <a href="{{ route('transactions.create', ['order_id' => $order->id]) }}" class="btn btn-success btn-sm">Thanh toán</a>
-                        @endif
+                       
                     </td>
                     <td>
                         @if($order->qr_code)

@@ -15,6 +15,7 @@ use App\Models\ProductPriceRule;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Str;
 
 class ProductController extends Controller
@@ -384,5 +385,15 @@ class ProductController extends Controller
 
 
 
+    /**
+     * Trả về danh sách sản phẩm dưới dạng JSON để tìm kiếm.
+     *
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function searchJson(): JsonResponse
+    {
+        $products = Product::select('id', 'name', 'price')->whereNull('deleted_at')->get();
+        return response()->json($products);
+    }
     
 }

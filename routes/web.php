@@ -49,6 +49,7 @@ Route::middleware(['auth'])->group(function () {
 
     // Quản lý sản phẩm
     Route::resource('products', ProductController::class)->middleware('permission');
+    Route::get('products/search-json', [ProductController::class, 'searchJson'])->name('products.search');
     Route::get('products/{product}/quick-edit-form', [ProductController::class, 'getQuickEditForm'])->name('products.getQuickEditForm');
     // Quản trị biến thể sản phẩm
     Route::resource('product-variants', ProductVariantController::class)->only(['index', 'create', 'store', 'edit', 'update']);
@@ -86,6 +87,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('orders/{order}/add-variant', [OrderController::class, 'addVariant']);
     Route::post('orders/{order}/remove-variant', [OrderController::class, 'removeVariant']);
     Route::post('/orders/{order}/confirm', [OrderController::class, 'confirm'])->name('orders.confirm');
+    Route::post('orders/{id}/duplicate', [\App\Http\Controllers\OrderController::class, 'duplicate'])->name('orders.duplicate');
 
 
     // Quản lý danh mục

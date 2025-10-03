@@ -187,7 +187,7 @@ class OrderController extends Controller
             'customer_id' => 'required|exists:customers,id',
             'user_id' => 'nullable|exists:users,id',
             'code' => 'required|unique:orders,code',
-            'status' => 'required',
+            // 'status' => 'required', // Sẽ được gán mặc định
             'items' => 'required|array',
             'items.*.product_id' => 'required|exists:products,id',
             'items.*.product_variant_id' => 'nullable|exists:product_variants,id',
@@ -204,7 +204,7 @@ class OrderController extends Controller
             'customer_id' => $data['customer_id'],
             'user_id' => $data['user_id'],
             'code' => $data['code'],
-            'status' => $data['status'],
+            'status' => \App\Enums\OrderStatus::Draft->value, // Gán trạng thái mặc định là 'draft'
             'total' => $data['total'],
             'amount_paid' => $data['amount_paid'] ?? 0,
             'amount_due' => $data['amount_due'] ?? (($data['total'] ?? 0) - ($data['amount_paid'] ?? 0)),
